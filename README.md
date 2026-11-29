@@ -1,32 +1,30 @@
 # mt4-TickRecorder
 
-MetaTrader 4 で受信したティック（Ask / Bid）を、そのまま CSV ファイルに記録する EA です。
-MT4 が標準では保存しないティックデータを、自分の環境で集めたいときに使います。
+A MetaTrader 4 Expert Advisor that writes every incoming tick (time, Ask, Bid) to a CSV file.
+Use it to collect tick data, which MT4 does not store by default.
 
-A MetaTrader 4 Expert Advisor that writes every incoming tick (time, Ask, Bid) to a daily CSV file.
+## Output
 
-## 出力
-
-- 保存先：MT4 のデータフォルダ内の `MQL4/Files/`
-- ファイル名：`<通貨ペア>_<日付>.csv`（例：`USDJPY_2022.10.21.csv`）。日付が変わると新しいファイルに切り替わります。
-- 内容（ヘッダーなし）：
+- Location: `MQL4/Files/` in the MT4 data folder
+- File name: `<Symbol>_<Date>.csv` (e.g. `USDJPY_2022.10.21.csv`). A new file is started each day.
+- Format (no header):
 
 ```
 2022.10.21 08:00:01,149.123,149.120
-時刻（サーバー時間）,Ask,Bid
+time (server time),Ask,Bid
 ```
 
-- 同じ日に EA を再起動した場合は、既存のファイルの末尾に追記します。
-- 時刻は秒単位のため、同じ秒に複数のティックが来ると同じ時刻の行が並びます。
+- If the EA is restarted on the same day, it appends to the existing file.
+- Timestamps have one-second resolution, so several ticks in the same second share the same time.
 
-## 導入方法
+## Installation
 
-1. MT4 の「ファイル」→「データフォルダを開く」を選び、`MQL4/Experts/` に `TickRecorder.mq4` を置きます。
-2. MetaEditor で開いてコンパイルします（またはMT4を再起動）。
-3. 記録したい通貨ペアのチャートに設定します。通貨ペアごとにチャートを開いて設定してください。
+1. In MT4, choose **File → Open Data Folder** and copy `TickRecorder.mq4` into `MQL4/Experts/`.
+2. Open it in MetaEditor and compile (or restart MT4).
+3. Attach it to a chart of each symbol you want to record (one chart per symbol).
 
-発注は一切しません。
+It never places orders.
 
-## ライセンス
+## License
 
 [MIT](LICENSE)
