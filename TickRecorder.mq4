@@ -50,6 +50,10 @@ void newFile() {
     }
     FileDate = TimeToString(TimeCurrent(), TIME_DATE);
     string fileName = Symbol() + "_" + FileDate + ".csv";
-    FileHandle = FileOpen(fileName, FILE_WRITE | FILE_CSV); 
+    // append if the file already exists (e.g. EA restarted on the same day)
+    FileHandle = FileOpen(fileName, FILE_READ | FILE_WRITE | FILE_CSV);
+    if (FileHandle != INVALID_HANDLE) {
+        FileSeek(FileHandle, 0, SEEK_END);
+    }
 }
 //+------------------------------------------------------------------+
